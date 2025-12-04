@@ -14,7 +14,7 @@ import com.example.testingnav3.ui.theme.TestingNav3Theme
 import java.util.UUID
 
 @Composable
-fun UserDetailScreen(
+fun UserDetailContent(
     modifier: Modifier = Modifier,
     id: UUID
 ) {
@@ -37,9 +37,9 @@ fun UserDetailScreen(
 
 @Preview(showBackground = true)
 @Composable
-fun UserDetailScreenPreview(modifier: Modifier = Modifier) {
+fun UserDetailContentPreview(modifier: Modifier = Modifier) {
     TestingNav3Theme {
         val user = UserDataProvider.userList.first()
-        UserDetailScreen(id = user.id)
+        UserDetailContent(id = user.id)
     }
 }

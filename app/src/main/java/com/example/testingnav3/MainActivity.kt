@@ -10,8 +10,8 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
-import com.example.testingnav3.ui.presentation.UserDetailScreen
-import com.example.testingnav3.ui.presentation.UserListScreen
+import com.example.testingnav3.ui.presentation.UserDetailContent
+import com.example.testingnav3.ui.presentation.UserListContent
 import com.example.testingnav3.ui.theme.TestingNav3Theme
 import java.util.UUID
 
@@ -41,13 +41,13 @@ class MainActivity : ComponentActivity() {
 
 private fun EntryProviderScope<Any>.userDetailEntry() {
     entry<UserDetail> { key ->
-        UserDetailScreen(id = key.id)
+        UserDetailContent(id = key.id)
     }
 }
 
 private fun EntryProviderScope<Any>.userListEntry(backStack: SnapshotStateList<Any>) {
     entry<UserList> {
-        UserListScreen(
+        UserListContent(
             onCardClicked = { id ->
                 backStack.add(UserDetail(id))
             }

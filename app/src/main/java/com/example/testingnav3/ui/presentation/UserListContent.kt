@@ -16,7 +16,7 @@ import com.example.testingnav3.ui.theme.TestingNav3Theme
 import java.util.UUID
 
 @Composable
-fun UserListScreen(
+fun UserListContent(
     modifier: Modifier = Modifier,
     onCardClicked: (UUID) -> Unit
 ) {
@@ -41,9 +41,9 @@ fun UserListScreen(
 
 @Preview(showBackground = true)
 @Composable
-fun UserListScreenPreview(modifier: Modifier = Modifier) {
+fun UserListContentPreview(modifier: Modifier = Modifier) {
     TestingNav3Theme {
-        UserListScreen(
+        UserListContent(
             onCardClicked = {}
         )
     }
