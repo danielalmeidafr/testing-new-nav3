@@ -21,3 +21,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "TestingNav3"
 include(":app")
+include(":user")
+include(":user:api")
+include(":user:impl")

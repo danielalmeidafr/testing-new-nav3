@@ -1,5 +1,6 @@
-package com.example.testingnav3.ui.presentation
+package com.example.nav3user.user.impl.data
 
+import com.example.nav3user.user.impl.ui.userlist.UserCardData
 import java.util.UUID
 
 object UserDataProvider {

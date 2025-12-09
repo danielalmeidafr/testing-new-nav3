@@ -1,4 +1,4 @@
-package com.example.testingnav3.ui.presentation
+package com.example.nav3user.user.impl.ui.userlist
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,7 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.testingnav3.ui.theme.TestingNav3Theme
 import java.util.UUID
 
 
@@ -63,10 +62,8 @@ fun UserCard(
 @Preview(showBackground = true)
 @Composable
 fun UserCardPreview(modifier: Modifier = Modifier) {
-    TestingNav3Theme {
-        UserCard(
-            userCardData = UserCardData(UUID.randomUUID(), "Daniel", 18),
-            onCardClicked = {}
-        )
-    }
+    UserCard(
+        userCardData = UserCardData(UUID.randomUUID(), "Daniel", 18),
+        onCardClicked = {}
+    )
 }

@@ -1,26 +1,24 @@
-package com.example.testingnav3.ui.presentation
+package com.example.nav3user.user.impl.ui.userdetail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.example.testingnav3.ui.theme.TestingNav3Theme
+import com.example.nav3user.user.impl.data.UserDataProvider
 import java.util.UUID
 
 @Composable
-fun UserListContent(
+fun UserDetailContent(
     modifier: Modifier = Modifier,
-    onCardClicked: (UUID) -> Unit
+    id: UUID
 ) {
-    val users = UserDataProvider.userList
+    val user = UserDataProvider.getUserById(id)
 
     Column(
         modifier = Modifier
@@ -29,22 +27,17 @@ fun UserListContent(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        users.forEach { user ->
-            UserCard(
-                userCardData = user,
-                onCardClicked = { onCardClicked(user.id) }
-            )
-            Spacer(modifier = Modifier.height(30.dp))
+        if (user != null) {
+            Text(user.name)
+        } else {
+            Text("nao encontrado")
         }
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun UserListContentPreview(modifier: Modifier = Modifier) {
-    TestingNav3Theme {
-        UserListContent(
-            onCardClicked = {}
-        )
-    }
+fun UserDetailContentPreview(modifier: Modifier = Modifier) {
+    val user = UserDataProvider.userList.first()
+    UserDetailContent(id = user.id)
 }

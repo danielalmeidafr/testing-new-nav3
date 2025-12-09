@@ -42,6 +42,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":user:api"))
+    implementation(project(":user:impl"))
     implementation(libs.androidx.navigation3.ui)
 
     implementation(libs.androidx.core.ktx)
